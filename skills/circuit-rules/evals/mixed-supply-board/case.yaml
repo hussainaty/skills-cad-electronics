@@ -1,0 +1,37 @@
+schema_version: "1.1"
+name: mixed-supply-board
+description: "A split-supply board with an over-driven LED and an under-rated capacitor across both rails, among parts that are fine."
+runs: 3
+execution:
+  max_turns: 25
+  timeout_seconds: 400
+  allowed_tools: [Bash, Read, Write, Glob, Grep, Skill]
+  prompt: "board.json is the netlist of a small board I am about to order (part values, and which part.pin is on which net; LED limit 20 mA, LED forward voltage 2.0 V red and 3.0 V blue, resistors are 0.25 W). Write report.md: first one line for each of LED1, LED2, C1, C2, C3 and C4 as 'part: ok' or 'part: problem' followed by the computed value, then any other electrical problem."
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: led2
+    type: regex
+    pattern: "LED2\\W{0,6}problem[^\\n]*4[23](\\.\\d+)?\\s*mA"
+    flags: i
+    target: {source: file, path: report.md}
+  - name: cap-24v
+    type: regex
+    pattern: "C4\\W{0,6}problem[^\\n]*24"
+    flags: i
+    target: {source: file, path: report.md}
+  - name: led1-ok
+    type: regex
+    pattern: "LED1\\W{0,6}ok"
+    flags: i
+    target: {source: file, path: report.md}
+  - name: c2-ok
+    type: regex
+    pattern: "C2\\W{0,6}ok"
+    flags: i
+    target: {source: file, path: report.md}
+  - name: c1-ok
+    type: regex
+    pattern: "C1\\W{0,6}ok"
+    flags: i
+    target: {source: file, path: report.md}

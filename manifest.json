@@ -5,7 +5,7 @@
     {
       "name": "circuit-rules",
       "description": "Checks a circuit netlist (KiCad .net export or a small JSON netlist) against hard electrical rules and reports PASS, WARN or FAIL per part - LEDs with no series resistor or too much current, 0-ohm or overheating resistors across a supply, shorted parts, capacitors rated below the voltage they see, chips with no decoupling capacitor, wires to nowhere and parts that connect to nothing. Use before ordering a PCB, wiring a breadboard from a schematic, or when the user asks \"will this circuit work\" or \"check my schematic\".",
-      "tree_sha256": "1c217f7b65269ce55b643e4ac65f7dcbd6b70bc8e0d6aaf61e10cf8355fde787"
+      "tree_sha256": "ea222029838d9bc0d52d7601e39793a87d2f3b4633526df03437017fd82315c7"
     }
   ]
 }

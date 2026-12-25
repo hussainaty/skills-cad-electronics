@@ -52,4 +52,4 @@ python scripts/circuit_rules.py <board.net | board.json> [--supply NET=VOLTS ...
 
 - **Unit tests** (`tests/`, 17): a board with every planted fault is caught, split supplies, a clean board passes, a
   KiCad export parses, exit codes.
-- **Lift:** not measured yet.
+- **Lift** (`evals/mixed-supply-board`, 2026-12-25): measured with `skill-eval` on Linux, haiku, 6 runs per arm: no difference (6 of 6 both ways). The model finds these faults on a 16-part board by itself.
