@@ -2,6 +2,15 @@
 
 Area 4 of 10 under [ai-agent-skills](https://github.com/hussainaty/ai-agent-skills), which installs every area together.
 
-No skills yet. Uses `cad-agent` from skills-cad-mechanical-3dprint for drawings. Candidate skills: schematic-to-netlist checks, relay-logic simulation from a drawing, cable and breaker sizing.
+## Skills
 
-Skills are added here only when one is written and tested; this repo stays a scope note until then.
+- [`circuit-rules`](skills/circuit-rules): electrical rule check of a KiCad or JSON netlist: LED current, shorts, resistor power, capacitor voltage, decoupling
+
+Every script is read-only and tested; `SKILL.md` says what was measured and what was not.
+
+## Check
+
+```
+python tools/validate_skills.py skills
+python tools/skill_pack.py verify
+```
